@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailBook — Train Reservation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>Rail<span class="brand-light">Book</span></span></a>
+    <nav>
+      <a class="active" href="#book">Book Ticket</a>
+      <a href="#pnr">PNR Status</a>
+      <a href="#manage">My Bookings</a>
+    </nav>
+    <button class="login-btn" id="loginBtn">Sign in</button>
+  </header>
+
+  <main>
+    <section class="hero" id="book">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR JOURNEY, MADE SIMPLE</p>
+        <h1>Find your train.<br><span>Start your journey.</span></h1>
+        <p class="hero-sub">Search trains, make a reservation and manage your bookings — all in one place.</p>
+        <div class="trust-row"><span>✓ Easy booking</span><span>✓ Instant demo PNR</span><span>✓ Simple cancellation</span></div>
+      </div>
+      <div class="booking-card">
+        <div class="card-heading">
+          <div><p class="eyebrow dark">PLAN YOUR TRIP</p><h2>Book train tickets</h2></div>
+          <span class="train-icon">🚆</span>
+        </div>
+        <form id="searchForm">
+          <div class="route-fields">
+            <label>From station
+              <input id="from" placeholder="e.g. Bhopal" value="Bhopal" required>
+            </label>
+            <button class="swap" type="button" id="swapBtn" aria-label="Swap stations">⇄</button>
+            <label>To station
+              <input id="to" placeholder="e.g. New Delhi" value="Delhi" required>
+            </label>
+          </div>
+          <div class="form-grid">
+            <label>Journey date<input type="date" id="journeyDate" required></label>
+            <label>Class
+              <select id="travelClass">
+                <option>Any Class</option><option>AC 1 Tier</option><option>AC 2 Tier</option><option selected>AC 3 Tier</option><option>Sleeper</option><option>Chair Car</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-btn full" type="submit">Search trains <span>→</span></button>
+          <p class="fineprint">Demo project · No real railway inventory or payments</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="results-section hidden" id="resultsSection">
+      <div class="section-title"><div><p class="eyebrow dark">AVAILABLE OPTIONS</p><h2>Trains for your journey</h2></div><span id="routeLabel" class="route-label"></span></div>
+      <div id="trainResults" class="train-list"></div>
+    </section>
+
+    <section class="utility-grid">
+      <article class="utility-card" id="pnr">
+        <div class="utility-icon">⌕</div><p class="eyebrow dark">QUICK CHECK</p><h3>Check PNR status</h3>
+        <p>Look up a booking created in this demo application.</p>
+        <form id="pnrForm" class="inline-form"><input id="pnrInput" placeholder="Enter your PNR number" required><button class="primary-btn" type="submit">Check</button></form>
+        <div id="pnrResult" class="message hidden"></div>
+      </article>
+      <article class="utility-card" id="manage">
+        <div class="utility-icon">▤</div><p class="eyebrow dark">YOUR BOOKINGS</p><h3>Manage reservations</h3>
+        <p>View bookings saved in this browser or cancel a demo reservation.</p>
+        <button class="secondary-btn" id="viewBookings">View my bookings</button>
+      </article>
+    </section>
+
+    <section class="bookings-section hidden" id="bookingsSection">
+      <div class="section-title"><div><p class="eyebrow dark">BOOKING HISTORY</p><h2>Your reservations</h2></div><span class="route-label">Saved on this device</span></div>
+      <div id="bookingList"></div>
+    </section>
+
+    <section class="features">
+      <div><span>01</span><h3>Search with ease</h3><p>Find sample train options by route and date.</p></div>
+      <div><span>02</span><h3>Book in a few steps</h3><p>Enter passenger details and generate a demo PNR.</p></div>
+      <div><span>03</span><h3>Stay in control</h3><p>Review or cancel demo bookings whenever you need.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">R</span><span>Rail<span class="brand-light">Book</span></span></a><p>Educational train reservation frontend · Not affiliated with Indian Railways.</p></footer>
+
+  <div class="modal-backdrop hidden" id="bookingModal">
+    <div class="modal">
+      <button class="close-btn" data-close="bookingModal">×</button>
+      <p class="eyebrow dark">PASSENGER DETAILS</p><h2>Complete your booking</h2>
+      <div class="selected-train" id="selectedTrain"></div>
+      <form id="bookingForm">
+        <label>Passenger full name<input id="passengerName" placeholder="Enter passenger name" required maxlength="70"></label>
+        <div class="form-grid">
+          <label>Age<input id="passengerAge" type="number" min="1" max="120" placeholder="Age" required></label>
+          <label>Gender<select id="passengerGender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+        </div>
+        <label>Mobile number<input id="passengerPhone" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number" required></label>
+        <button class="primary-btn full" type="submit">Confirm demo booking →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirmationModal">
+    <div class="modal confirmation">
+      <button class="close-btn" data-close="confirmationModal">×</button>
+      <div class="success-mark">✓</div><p class="eyebrow dark">BOOKING CREATED</p><h2>Your journey is planned!</h2>
+      <p class="muted">Your demo reservation reference is</p><div class="pnr-number" id="confirmedPnr"></div>
+      <div id="confirmedDetails" class="confirmation-details"></div>
+      <button class="primary-btn full" id="doneBtn">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
